@@ -9,21 +9,25 @@ import { PickSeats } from './PickSeats'
 import { Checkout } from './Checkout'
 import { Tickets } from './Tickets'
 import { NotFound } from './NotFound'
+import { Cart } from './Cart'
+import { Login } from './Login'
 import { Route, Routes, useParams } from 'react-router-dom'
 
 function App() {
   const [count, setCount] = useState(0)
-
   return (
     <>
     <header className="App-header">
       <nav className="App-nav">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Home/>} />
           <Route path="/films/:filmId" element={<FilmDetails />} />
           <Route path="/pick-seats/:showingId" element={<PickSeats />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/tickets" element={<Tickets />} />
+{/*           <Route path = "/cart" element = {
+            auth ? <Cart/> : <Login />
+          } /> */}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </nav>
@@ -55,3 +59,7 @@ function App() {
 }
 
 export default App
+function useSelector(arg0: (S: any) => any) {
+  throw new Error('Function not implemented.')
+}
+

@@ -33,7 +33,7 @@ export function ShowingTimes() {
         <hr />
         <table>
             <tr>
-                <td><img src={data.img}></img></td>
+                <td><img src={data.img} onClick={()=>navigate("/films/"+data.id)}></img></td>
                 <td>{data.movie_title}</td>
                 <td>{data.description}</td>
                 <td>
