@@ -2,7 +2,14 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
-import { ShowingTimes } from './ShowingTimes'
+import { Home } from './Home'
+import { FilmDetails } from './FilmDetails'
+import { PickSeats } from './PickSeats'
+
+import { Checkout } from './Checkout'
+import { Tickets } from './Tickets'
+import { NotFound } from './NotFound'
+import { Route, Routes, useParams } from 'react-router-dom'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -11,13 +18,17 @@ function App() {
     <>
     <header className="App-header">
       <nav className="App-nav">
-        <ul>Home</ul>
-        <ul>About Us</ul>
-        <ul>FAQ</ul>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/films/:filmId" element={<FilmDetails />} />
+          <Route path="/pick-seats/:showingId" element={<PickSeats />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/tickets" element={<Tickets />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </nav>
-      <h1>Welcome to React Vite Lab</h1>
     </header>
-    <ShowingTimes />
+     {/*<ShowingTimes id={showingId} />*/}
       {/* <div>
         <a href="https://vite.dev" target="_blank">
           <img src={viteLogo} className="logo" alt="Vite logo" />
