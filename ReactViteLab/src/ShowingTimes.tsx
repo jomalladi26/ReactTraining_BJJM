@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { PickSeats } from "./PickSeats";
+import "./ShowingTimes.css"
 
 export function ShowingTimes() {
     const date = new Date().toLocaleDateString('en-US', {
@@ -27,11 +28,13 @@ export function ShowingTimes() {
     };
     const navigate = useNavigate();
     return (
-        <><h1>
+        <div className="Showtimes">
+        <h1>
             Showings for {date}
         </h1>
         <hr />
         <table>
+            <tbody>
             <tr>
                 <td><img src={data.img} onClick={()=>navigate("/films/"+data.id)}></img></td>
                 <td>{data.movie_title}</td>
@@ -42,7 +45,8 @@ export function ShowingTimes() {
                     ))}
                 </td>
             </tr>
+            </tbody>
         </table>
-        </>
+        </div>
     );
 }

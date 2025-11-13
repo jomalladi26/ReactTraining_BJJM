@@ -1,65 +1,86 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-import { Home } from './Home'
-import { FilmDetails } from './FilmDetails'
-import { PickSeats } from './PickSeats'
-
-import { Checkout } from './Checkout'
-import { Tickets } from './Tickets'
-import { NotFound } from './NotFound'
-import { Cart } from './Cart'
-import { Login } from './Login'
-import { Route, Routes, useParams } from 'react-router-dom'
+// ...existing code...
+import { Route, Routes, Link, useParams } from "react-router-dom";
+import "./App.css";
+import { Tickets } from "./Tickets";
+import { LandingPage } from "./Landing";
+import { PickSeats } from "./PickSeats";
+import { FilmDetails } from "./FilmDetails";
+import { NotFound } from "./NotFound";
 
 function App() {
-  const [count, setCount] = useState(0)
+
   return (
     <>
-    <header className="App-header">
-      <nav className="App-nav">
+      <header>
+        <Nav />
         <Routes>
-          <Route path="/" element={<Home/>} />
-          <Route path="/films/:filmId" element={<FilmDetails />} />
-          <Route path="/pick-seats/:showingId" element={<PickSeats />} />
-          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/filmdetails/:filmId" element={<FilmDetails />} />
           <Route path="/tickets" element={<Tickets />} />
-{/*           <Route path = "/cart" element = {
-            auth ? <Cart/> : <Login />
-          } /> */}
+          <Route path="/pickseats/:showingId" element={<PickSeats />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </nav>
-    </header>
-     {/*<ShowingTimes id={showingId} />*/}
-      {/* <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p> */}
-      <footer>Copyright Reserved to AlixPartners {new Date().getFullYear().toString()}</footer>
+      </header>
     </>
-  )
+  );
 }
 
-export default App
-function useSelector(arg0: (S: any) => any) {
-  throw new Error('Function not implemented.')
+function Nav() {
+  const user = {
+    id: 1,
+    username: "admin",
+    password: "pass",
+    first: "Administrative",
+    last: "User",
+    phone: "(555) 943-2230",
+    email: "admin@daam.com",
+    imageUrl: "https://randomuser.me/api/portraits/women/70.jpg",
+    creditCard: {
+      pan: "",
+      expiryMonth: 6,
+      expiryYear: 2025,
+    },
+    adminUser: true,
+    isServer: false,
+  };
+
+  return (
+    <div className="appNavigation">
+      <h1>Dinner and a Movie</h1>
+      <span>
+        <Link to="/Films/12345">Films</Link>&nbsp;&nbsp;
+      </span>
+      <span>
+        <Link to="/tickets">Tickets</Link>&nbsp;&nbsp;
+      </span>
+      <span>
+        <Link to="/pickseats/12345">Pick Seats</Link>&nbsp;&nbsp;
+      </span>
+
+      {user ? (
+        <span>
+          <span>
+            <Link to="/Account">Account</Link>&nbsp;&nbsp;
+          </span>
+          <span>
+            <Link to="/logout">Logout</Link>&nbsp;&nbsp;
+          </span>
+          <span>
+            <Link to="/cart">Cart</Link>&nbsp;&nbsp;
+          </span>
+        </span>
+      ) : (
+        <span>
+          <span>
+            <Link to="/register">Register</Link>&nbsp;&nbsp;
+          </span>
+          <span>
+            <Link to="/login">Login</Link>&nbsp;&nbsp;
+          </span>
+        </span>
+      )}
+    </div>
+  );
 }
 
+export default App;
